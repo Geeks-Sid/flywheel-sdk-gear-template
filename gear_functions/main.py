@@ -1,26 +1,32 @@
 """Main module."""
 import logging
-# import os
-# from pathlib import Path
-import pandas as pd
 
-# from fw_core_client import CoreClient
-import flywheel
+from .parser import InputError, parse_config
+from .run_level import RunLevelError, get_session_and_hierarchy
 
 log = logging.getLogger(__name__)
 
-def run(fw_context, fw):
-    """Processes session.
+
+def run(context) -> int:
+    """Main entrypoint.
 
     Args:
-        fw_context: Flywheel GearToolkitContext
-        fw: Flywheel client
+        context (GearToolkitContext)
 
     Returns:
-        status: 0 if successful
-
+        int: the exit code, 1 where an input or the launch level is refused.
     """
+    try:
+        config = parse_config(context)
+        session, hierarchy = get_session_and_hierarchy(context)
 
-    # main processes
+        # Replace this line with the call into the wrapped tool. Write only into context.output_dir: flat, at most
+        # 100 files (zip the rest). Scratch space is context.work_dir.
+        log.info("Processing %s of %s / %s", config.input_path, hierarchy["subject_label"], hierarchy["session_label"])
+    except (InputError, RunLevelError) as err:
+        log.error("%s", err)
+        return 1  # any other exception propagates: traceback in the job log, job failed
 
+    # Write results back to Flywheel (for example with `session.update_info`) only here, after the computation
+    # succeeded.
     return 0
