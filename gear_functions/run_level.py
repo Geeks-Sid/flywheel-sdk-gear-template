@@ -1,56 +1,23 @@
-# based on https://github.com/flywheel-apps/bids-fmriprep/blob/main/utils/bids/run_level.py
-
-#!/usr/bin/env python3
-"""Determine level at which the gear is running."""
-
+"""Determine the container the gear was launched on and where it sits in the hierarchy."""
 import logging
-
-# from flywheel import ApiException
-import flywheel
-fw_context = flywheel.GearContext()
-fw = fw_context.client
 
 log = logging.getLogger(__name__)
 
 
-def get_analysis_run_level_and_hierarchy(gtk_context_client, destination_id):
-    """Determine the level at which a job is running, given a destination
-    Args:
-        fw (gear_toolkit.GearToolkitContext.client): flywheel client
-        destination_id (id): id of the destination of the gear
-    Returns:
-        hierarchy (dict): containing the run_level and labels for the
-            run_label, group, project, subject, session, and
-            acquisition.
+class RunLevelError(ValueError):
+    """The gear was not launched on a session."""
+
+
+def get_session_and_hierarchy(context):
+    """The session the analysis was launched on, and its subject and session labels.
+
+    The destination of a gear run is an analysis; its parent is the container the gear was launched on.
+    Take the client from the context passed in: nothing here may run at import time.
     """
-
-    hierarchy = {
-        "group": None,
-        "project_label": None,
-        "subject_label": None,
-        "session_label": None,
-    }
-
-    run_level = 'session'
-    destination = gtk_context_client.get(destination_id)
-    analysis_id = fw_context.destination['id']
-
-    # print(destination)
-    if destination.container_type == run_level:
-
-        hierarchy["group"] = destination.parents["group"]
-
-        for level in ["project", "subject", "session"]:
-            if level == run_level:
-                analysis_container = fw.get(analysis_id)
-                # print(analysis_container)
-                # container = gtk_context_client.get(analysis_container.parent['id'])
-                hierarchy[f"{level}_label"] = analysis_container.label # if gear run at session level, this is the session label
-            elif destination.parents[level]:
-                container = gtk_context_client.get(destination.parents[level])
-                hierarchy[f"{level}_label"] = container.label
-    else:
-        log.error("The destination_id must reference a valid session container.")
-
-    log.info(f"Gear run level and hierarchy labels: {hierarchy}")
-    return hierarchy
+    session = context.get_destination_parent()
+    container_type = getattr(session, "container_type", None)
+    if container_type != "session":
+        raise RunLevelError(f"the gear must be launched on a session, not on a {container_type!r}")
+    hierarchy = {"subject_label": session.subject.label, "session_label": session.label}
+    log.info("Gear run level and hierarchy labels: %s", hierarchy)
+    return session, hierarchy
