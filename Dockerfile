@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r $FLYWHEEL/requirements_main.txt
 RUN pip check
 
 COPY run.py manifest.json $FLYWHEEL/
-COPY fw_gear_functions ${FLYWHEEL}/fw_gear_functions
+COPY gear_functions ${FLYWHEEL}/gear_functions
 
 # Configure entrypoint
 RUN chmod a+x $FLYWHEEL/run.py

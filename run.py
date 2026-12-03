@@ -7,9 +7,9 @@ from time import sleep
 
 from flywheel_gear_toolkit import GearToolkitContext
 
-from fw_gear_functions.main import run
-# from fw_gear_functions.parser import parse_config
-# from fw_gear_functions.util import create_metadata
+from gear_functions.main import run
+# from gear_functions.parser import parse_config
+# from gear_functions.util import create_metadata
 
 log = logging.getLogger(__name__)
 
