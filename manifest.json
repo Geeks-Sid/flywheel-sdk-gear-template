@@ -1,29 +1,44 @@
 {
-  "name": "replace-with-actual-gear-name (see README for naming conventions)",
-  "label": "informative short and unique label with spaces - this is how gear appears in the Flywheel UI dropdown menu",
-  "description": "brief description of gear functionality",
-  "author": "D3b-TIRU",
+  "name": "d3b-tool-purpose",
+  "label": "D3b-TIRU - Tool Purpose",
+  "description": "What the gear computes, in 1-4 sentences, and what its inputs must already satisfy (registered? normalized? skull-stripped?). Clinicians read this in the Flywheel UI.",
+  "author": "Upstream tool authors (D3b-TIRU if D3b wrote the tool)",
   "maintainer": "D3b-TIRU <flywheel@d3b.center>",
-  "url": "link to gear repo, typically on d3b-center github org",
-  "source": "link to source framework",
+  "url": "https://github.com/upstream-org/upstream-repo",
+  "source": "https://github.com/d3b-center/fw-d3b-tool-purpose",
   "version": "0.0.0",
   "license": "Apache-2.0",
   "custom": {
     "gear-builder": {
-      "category": "utility or analysis (specify only one)",
-      "image": "chop.flywheel.io/replace-with-actual-gear-name:0.0.0"
+      "category": "analysis",
+      "image": "chop.flywheel.io/d3b-tool-purpose:0.0.0"
     },
     "flywheel": {
-      "suite": "Parent Suite Name, such as D3b-TIRU, CaPTk, HistomicsTK etc. - use an existing suite if possible (see README)"
+      "suite": "D3b"
     }
   },
   "inputs": {
+    "input-file": {
+      "base": "file",
+      "description": "What the file is, its units, and what it must already satisfy (registration, normalization, labels).",
+      "optional": false,
+      "type": {
+        "enum": [
+          "nifti"
+        ]
+      }
+    },
     "api-key": {
-      "base": "api-key",
-      "read-only": true
+      "base": "api-key"
     }
   },
-  "config": {},
+  "config": {
+    "output_file_name": {
+      "description": "File name (not a path) of the gear's main output file.",
+      "type": "string",
+      "default": "output.csv"
+    }
+  },
   "command": "python run.py",
   "environment": {
     "PATH": "/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin",
