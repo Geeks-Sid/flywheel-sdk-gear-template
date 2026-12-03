@@ -5,7 +5,7 @@
   "author": "Upstream tool authors (D3b-TIRU if D3b wrote the tool)",
   "maintainer": "D3b-TIRU <flywheel@d3b.center>",
   "url": "https://github.com/upstream-org/upstream-repo",
-  "source": "https://github.com/d3b-center/fw-d3b-tool-purpose",
+  "source": "https://github.com/d3b-center/fw-tool-purpose",
   "version": "0.0.0",
   "license": "Apache-2.0",
   "custom": {
