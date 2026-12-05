@@ -6,11 +6,11 @@ import sys
 
 from fw_gear import GearContext
 
-# The gear is split in two: this script, which the container runs, and the fw_gear_d3b_tool_purpose package, which
+# The gear is split in two: this script, which the container runs, and the gear_functions package, which
 # holds everything else. Keep this script as small as it is.
-from fw_gear_d3b_tool_purpose.main import run
-from fw_gear_d3b_tool_purpose.parser import InputError, parse_config
-from fw_gear_d3b_tool_purpose.run_level import RunLevelError, get_session_and_hierarchy
+from gear_functions.main import run
+from gear_functions.parser import InputError, parse_config
+from gear_functions.run_level import RunLevelError, get_session_and_hierarchy
 
 log = logging.getLogger(__name__)
 

@@ -1,5 +1,5 @@
 [project]
-name = "fw-gear-d3b-tool-purpose"
+name = "gear-functions"
 version = "0.0.0"
 description = "What the gear computes, in one sentence."
 authors = [{ name = "D3b-TIRU", email = "flywheel@d3b.center" }]

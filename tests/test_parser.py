@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from fw_gear.config import Config
 
-from fw_gear_d3b_tool_purpose.parser import (
+from gear_functions.parser import (
     DEFAULT_OUTPUT_FILE_NAME,
     GearConfig,
     InputError,

@@ -5,7 +5,7 @@
 !pyproject.toml
 !run.py
 !manifest.json
-!fw_gear_d3b_tool_purpose
+!gear_functions
 !README.md
 !requirements.txt
 !requirements-dev.txt

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [[package]]
@@ -200,7 +200,32 @@ wheels = [
 ]
 
 [[package]]
-name = "fw-gear-d3b-tool-purpose"
+name = "fw-meta"
+version = "5.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fw-utils" },
+    { name = "pydantic" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9d/15/6c74de3e785d282f6899ef1c56f535dae65713eaf497715e639991517a06/fw_meta-5.1.1-py3-none-any.whl", hash = "sha256:ac1d7fff0d2f085c81b11d7e1ccd2f824722417e0126cf36f2a3e3278868880f", size = 21315, upload-time = "2026-12-02T14:44:11.747Z" },
+]
+
+[[package]]
+name = "fw-utils"
+version = "6.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "python-dateutil" },
+    { name = "tzdata" },
+    { name = "tzlocal" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9c/0c/a2d54ea0f19a60db3c0b172333ce1d2ce287d79c6b4e18a559d1e2ebf53f/fw_utils-6.1.0-py3-none-any.whl", hash = "sha256:fbf651f7ef2ed09b5d21af8e78c355d20a2fa488632db366347c091d3d3a00c6", size = 26098, upload-time = "2026-12-01T15:41:00.326Z" },
+]
+
+[[package]]
+name = "gear-functions"
 version = "0.0.0"
 source = { editable = "." }
 dependencies = [
@@ -226,31 +251,6 @@ dev = [
     { name = "pytest", specifier = ">=9.0.3,<10" },
     { name = "pytest-cov", specifier = ">=5,<6" },
     { name = "pytest-mock", specifier = ">=3,<4" },
-]
-
-[[package]]
-name = "fw-meta"
-version = "5.1.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "fw-utils" },
-    { name = "pydantic" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9d/15/6c74de3e785d282f6899ef1c56f535dae65713eaf497715e639991517a06/fw_meta-5.1.1-py3-none-any.whl", hash = "sha256:ac1d7fff0d2f085c81b11d7e1ccd2f824722417e0126cf36f2a3e3278868880f", size = 21315, upload-time = "2026-12-02T14:44:11.747Z" },
-]
-
-[[package]]
-name = "fw-utils"
-version = "6.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "python-dateutil" },
-    { name = "tzdata" },
-    { name = "tzlocal" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/0c/a2d54ea0f19a60db3c0b172333ce1d2ce287d79c6b4e18a559d1e2ebf53f/fw_utils-6.1.0-py3-none-any.whl", hash = "sha256:fbf651f7ef2ed09b5d21af8e78c355d20a2fa488632db366347c091d3d3a00c6", size = 26098, upload-time = "2026-12-01T15:41:00.326Z" },
 ]
 
 [[package]]

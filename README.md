@@ -11,18 +11,16 @@ General gear description: what it computes, from which input, in a few sentences
 > [naming](docs/manifest.md#names)), then:
 >
 > 1. **Wrapping an existing repository?** Read [docs/converting-a-repo.md](docs/converting-a-repo.md) first and make the
->    golden
->    baseline of its outputs before you change anything.
-> 2. **Names and manifest.** Fill in `manifest.json` and run `grep -rnE "tool[-_]purpose|upstream-" .` until nothing is
->    left. That includes renaming `fw_gear_d3b_tool_purpose/` to `fw_gear_<name>/` and making `name` in `pyproject.toml`,
->    `!<package>` in `.dockerignore` and `DOCKER_IMAGE` in `.gitlab-ci.yml` follow the gear name
->    ([docs/manifest.md](docs/manifest.md#fields)). Then `uv lock`, `python lint_manifest.py` and
+>    golden baseline of its outputs before you change anything.
+> 2. **Manifest.** Fill in `manifest.json` and run `grep -rn "tool-purpose\|upstream-" .` until nothing is left: that
+>    includes `DOCKER_IMAGE` in `.gitlab-ci.yml`, which must equal the manifest's image without its tag
+>    ([docs/manifest.md](docs/manifest.md#fields)). Then `python lint_manifest.py` and
 >    `flyw gear --validate manifest.json`.
 > 3. **Image.** Put the wrapped tool's pins, verbatim as exact `==` pins, in `pyproject.toml` `dependencies`, then
 >    `pre-commit run pyproject_export --files pyproject.toml`. The base image is Python 3.12: if the tool needs another,
 >    change the `Dockerfile`, `requires-python` and `PYTHONPATH` in the manifest `environment` together.
-> 4. **Code.** Replace the placeholder in `fw_gear_<name>/main.py` with the call into the tool. Add the checks your inputs
->    need to `fw_gear_<name>/parser.py`. Keep `fw_gear_<name>/run_level.py` and the README classification below in line
+> 4. **Code.** Replace the placeholder in `gear_functions/main.py` with the call into the tool. Add the checks your inputs
+>    need to `gear_functions/parser.py`. Keep `gear_functions/run_level.py` and the README classification below in line
 >    with the level the gear runs at. Change `tests/` along with any input or option you rename.
 > 5. **Test.** `uv venv && source .venv/bin/activate && uv sync && pre-commit install`, then `pytest`
 >    ([CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -84,7 +82,7 @@ If none, write None
 
 ## Usage
 
-See the main pipeline components and execution in `fw_gear_<name>/main.py` and `run.py`.
+See the main pipeline components and execution in `gear_functions/main.py` and `run.py`.
 
 The gear will:
 

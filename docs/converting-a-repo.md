@@ -8,7 +8,7 @@ against upstream, small commits. The code in this template is the same skeleton.
 
 ## Ground rules
 
-1. **Wrap, don't rewrite.** All new code goes in new files: `run.py`, `fw_gear_<name>/{main,parser,run_level}.py` (and
+1. **Wrap, don't rewrite.** All new code goes in new files: `run.py`, `gear_functions/{main,parser,run_level}.py` (and
    `session_info.py`, `util.py` when needed), the manifest, Dockerfile, tests and README. The wrapped modules are imported,
    or copied verbatim, never "tidied".
 2. **Smallest complete change.** Take the first option that fully works:
@@ -79,7 +79,7 @@ Read the whole path the gear will run, then write down:
 
 Record the upstream commit either way.
 
-- **A. Port verbatim** into `fw_gear_<name>/`. Right for scripts and notebooks, or when you must trim. One module per commit,
+- **A. Port verbatim** into `gear_functions/`. Right for scripts and notebooks, or when you must trim. One module per commit,
   message "Port X from <repo>". Add a one-line header, `# Ported from <repo>@<short-hash>/<path>`. No edits in the port
   commit; the only changes allowed later are the package paths of imports.
 - **B. Install the repository, pinned**: a `git+<url>@<commit>` dependency in `pyproject.toml` (hatchling then needs

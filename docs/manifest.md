@@ -29,12 +29,13 @@ the template's `.gitlab-ci.yml` sets `VALIDATE_CLASSIFICATION: "false"`: with `"
 
 ## Fields
 
-The template's `manifest.json` is valid as shipped. Every placeholder contains `tool-purpose`, `tool_purpose` or
-`upstream-`, so `grep -rnE "tool[-_]purpose|upstream-" .` finds what you have not replaced. Two names must follow the
-gear `name`, because
-`gearcheck` checks them: the package directory `fw_gear_d3b_tool_purpose/` becomes `fw_gear_<name, - as _>/`, and the
-`name` in `pyproject.toml` becomes `fw-gear-<name>`. Update `.dockerignore` (`!<package directory>`) and
-`DOCKER_IMAGE` in `.gitlab-ci.yml` with them.
+The template's `manifest.json` is valid as shipped. Every placeholder contains `tool-purpose` or `upstream-`, so
+`grep -rn "tool-purpose\|upstream-" .` finds what you have not replaced, including `DOCKER_IMAGE` in `.gitlab-ci.yml`.
+
+The package is `gear_functions`, not the `fw_gear_<name>` the skeleton expects, so `gearcheck` prints two warnings and
+passes: it expected the `pyproject.toml` name `fw-gear-<name>` and the package directory `fw_gear_<name>`. Keep
+`name = "gear-functions"` in `pyproject.toml`: `gearcheck` fails when `.dockerignore` lacks the line
+`!<name with _ for ->`, and that line is `!gear_functions`.
 
 | Field | What to put |
 | --- | --- |
@@ -86,5 +87,6 @@ pre-commit run --all-files           # the skeleton's hooks: gearcheck, ruff, ha
 `lint_manifest.py` covers the required keys, name and label limits, URL form of `url` and `source`, config types, `default`
 vs `optional`, input key characters, string-only `environment`, image tag equal to `version`, and the category. It does
 not check the license id, so read the specification for that. `gearcheck` validates the manifest against `fw-gear`'s schema
-and checks that the image name equals `DOCKER_IMAGE`, and that the package directory and the `pyproject.toml` name and
-version follow the gear `name` and `version`. Run all three before every build.
+and checks that the image name equals `DOCKER_IMAGE`; it warns when the package or `pyproject.toml` name does not follow
+the gear `name` (expected here, see above) or when the `pyproject.toml` version differs from the manifest's. Run all
+three before every build.

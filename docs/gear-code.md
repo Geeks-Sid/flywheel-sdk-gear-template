@@ -19,7 +19,7 @@ fw-<tool>-<purpose>/
 ├── pytest.ini                   # pythonpath = . / testpaths = tests
 ├── CONTRIBUTING.md              # uv and pre-commit setup, from the skeleton
 ├── LICENSE-skeleton             # MIT notice for what was taken from the skeleton; keep it
-├── fw_gear_d3b_tool_purpose/    # fw_gear_<gear name, - as _>: gearcheck requires this name
+├── gear_functions/              # gearcheck warns that it expects fw_gear_<name>; expected, see manifest.md
 │   ├── __init__.py              # __version__ read from manifest.json (single source of truth)
 │   ├── main.py                  # run(config, session, hierarchy) -> int
 │   ├── parser.py                # parse_config(context) -> frozen dataclass; InputError
@@ -34,7 +34,7 @@ fw-<tool>-<purpose>/
 Add when the gear needs them:
 
 - `LICENSE`: the wrapped tool's, unchanged, matching the manifest `license`.
-- `fw_gear_<name>/session_info.py` and the helpers it uses, if the gear writes `session.info` (below).
+- `gear_functions/session_info.py` and the helpers it uses, if the gear writes `session.info` (below).
 - `session.info.features_schema.yaml`: the schema of that record.
 - `tests/golden/` (`cases.py`, `make_golden.py`, `upstream_<thing>.json`) and `tests/test_golden.py`: the parity test.
 - `queue_test_job.py`: queues the gear on one session through the SDK. Read the key from the `FW_API_KEY` environment
@@ -121,7 +121,7 @@ def json_safe(value):
 ```
 
 For the library versions use `importlib.metadata.version(name)`; for the file hash, `hashlib.sha256` over the file in chunks.
-Put these in `fw_gear_<name>/util.py` and the record builder in `fw_gear_<name>/session_info.py`.
+Put these in `gear_functions/util.py` and the record builder in `gear_functions/session_info.py`.
 
 The write needs an `api-key` input and a role that may write
 ([gear-runtime.md](gear-runtime.md#how-a-gear-is-launched-and-what-follows)). If

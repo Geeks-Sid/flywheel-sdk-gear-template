@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from fw_gear_d3b_tool_purpose.run_level import RunLevelError, get_session_and_hierarchy
+from gear_functions.run_level import RunLevelError, get_session_and_hierarchy
 
 
 def context(parent):
